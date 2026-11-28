@@ -25,6 +25,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "core/shortcuts.h"
 #include "core/ui_integration.h"
 #include "data/components/sponsored_messages.h"
+#include "data/components/streaks.h"
 #include "data/stickers/data_custom_emoji.h"
 #include "data/stickers/data_stickers.h"
 #include "data/data_changes.h"
@@ -343,6 +344,11 @@ InnerWidget::InnerWidget(
 	session().downloaderTaskFinished(
 	) | rpl::on_next([=] {
 		invalidateLoadedUserpics();
+		update();
+	}, lifetime());
+
+	session().streaks().updates(
+	) | rpl::on_next([=] {
 		update();
 	}, lifetime());
 

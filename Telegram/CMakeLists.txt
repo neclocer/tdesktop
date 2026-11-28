@@ -473,6 +473,8 @@ PRIVATE
     boxes/star_gift_resale_box.h
     boxes/sticker_creator_box.cpp
     boxes/sticker_creator_box.h
+    boxes/streak_box.cpp
+    boxes/streak_box.h
     boxes/sticker_set_box.cpp
     boxes/sticker_set_box.h
     boxes/stickers_box.cpp
@@ -728,6 +730,8 @@ PRIVATE
     data/components/scheduled_messages.h
     data/components/sponsored_messages.cpp
     data/components/sponsored_messages.h
+    data/components/streaks.cpp
+    data/components/streaks.h
     data/components/top_peers.cpp
     data/components/top_peers.h
     data/components/welcome_messages.cpp
@@ -907,6 +911,8 @@ PRIVATE
     data/data_web_page.h
     dialogs/ui/dialogs_layout.cpp
     dialogs/ui/dialogs_layout.h
+    dialogs/ui/dialogs_streak.cpp
+    dialogs/ui/dialogs_streak.h
     dialogs/ui/dialogs_message_view.cpp
     dialogs/ui/dialogs_message_view.h
     dialogs/ui/dialogs_stories_content.cpp

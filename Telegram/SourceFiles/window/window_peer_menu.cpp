@@ -45,6 +45,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "boxes/select_future_owner_box.h"
 #include "boxes/share_box.h"
 #include "boxes/star_gift_box.h"
+#include "boxes/streak_box.h"
 #include "boxes/story_drafts_box.h"
 #include "calls/calls_instance.h"
 #include "chat_helpers/compose/compose_show.h"
@@ -53,6 +54,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "core/application.h"
 #include "core/ui_integration.h"
 #include "data/components/scheduled_messages.h"
+#include "data/components/streaks.h"
 #include "data/components/welcome_messages.h"
 #include "data/notify/data_notify_settings.h"
 #include "data/stickers/data_custom_emoji.h"
@@ -308,6 +310,7 @@ private:
 
 	void addHidePromotion();
 	void addTogglePin();
+	void addStreak();
 	void addToggleMuteSubmenu(bool addSeparator);
 	void addSupportInfo();
 	void addInfo();
@@ -588,6 +591,27 @@ void Filler::addTogglePin() {
 		(entry->isPinnedDialog(filterId)
 			? &st::menuIconUnpin
 			: &st::menuIconPin));
+}
+
+void Filler::addStreak() {
+	const auto history = _thread ? _thread->asHistory() : nullptr;
+	if (!history || !Data::Streaks::Eligible(_peer)) {
+		return;
+	}
+	const auto peer = _peer;
+	const auto info = peer->session().streaks().lookup(peer);
+	if (!info.record) {
+		return;
+	}
+	const auto controller = _controller;
+	const auto text = info.days
+		? (tr::lng_streak_menu(tr::now)
+			+ u" \u00B7 "_q
+			+ tr::lng_streak_days(tr::now, lt_count, info.days))
+		: tr::lng_streak_menu(tr::now);
+	_addAction(text, [=] {
+		controller->show(Box(StreakBox, peer));
+	}, &st::menuIconBoosts);
 }
 
 void Filler::addToggleMuteSubmenu(bool addSeparator) {
@@ -1945,6 +1969,7 @@ void Filler::fillContextMenuActions() {
 	addHidePromotion();
 	addToggleArchive();
 	addTogglePin();
+	addStreak();
 	if (ViewProfileInChatsListContextMenu.value()) {
 		addInfo();
 	}
@@ -1968,6 +1993,7 @@ void Filler::fillHistoryActions() {
 	addToggleMuteSubmenu(true);
 	addCreateTopic();
 	addInfo();
+	addStreak();
 	addViewAsTopics();
 	addManageChat();
 	addPostStory();

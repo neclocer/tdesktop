@@ -4,6 +4,15 @@
     <file alias="art/bg_thumbnail.png">../../art/bg_thumbnail.png</file>
     <file alias="art/bg_initial.jpg">../../art/bg_initial.jpg</file>
     <file alias="art/business_logo.png">../../art/business_logo.png</file>
+    <file alias="art/streaks/classic.png">../../art/streaks/classic.png</file>
+    <file alias="art/streaks/cool.png">../../art/streaks/cool.png</file>
+    <file alias="art/streaks/party.png">../../art/streaks/party.png</file>
+    <file alias="art/streaks/ice.png">../../art/streaks/ice.png</file>
+    <file alias="art/streaks/royal.png">../../art/streaks/royal.png</file>
+    <file alias="art/streaks/magic.png">../../art/streaks/magic.png</file>
+    <file alias="art/streaks/rainbow.png">../../art/streaks/rainbow.png</file>
+    <file alias="art/streaks/legend.png">../../art/streaks/legend.png</file>
+    <file alias="art/streaks/hourglass.png">../../art/streaks/hourglass.png</file>
     <file alias="art/affiliate_logo.png">../../art/affiliate_logo.png</file>
     <file alias="art/logo_256.png">../../art/logo_256.png</file>
     <file alias="art/logo_256_no_margin.png">../../art/logo_256_no_margin.png</file>

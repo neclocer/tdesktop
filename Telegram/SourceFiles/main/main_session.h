@@ -47,6 +47,7 @@ class LocationPickers;
 class Credits;
 class PromoSuggestions;
 class Passkeys;
+class Streaks;
 } // namespace Data
 
 namespace Settings {
@@ -239,6 +240,9 @@ public:
 	[[nodiscard]] Data::Passkeys &passkeys() const {
 		return *_passkeys;
 	}
+	[[nodiscard]] Data::Streaks &streaks() const {
+		return *_streaks;
+	}
 	[[nodiscard]] Settings::FaqSuggestions &faqSuggestions() const {
 		return *_faqSuggestions;
 	}
@@ -358,6 +362,7 @@ private:
 	const std::unique_ptr<Wallet::Session> _wallet;
 	const std::unique_ptr<Data::PromoSuggestions> _promoSuggestions;
 	const std::unique_ptr<Data::Passkeys> _passkeys;
+	const std::unique_ptr<Data::Streaks> _streaks;
 	const std::unique_ptr<Settings::FaqSuggestions> _faqSuggestions;
 	const std::unique_ptr<Settings::RecentSearches> _recentSettingsSearches;
 

@@ -110,3 +110,17 @@ dialogsMuteIcon: ThreeStateIcon {
 	active: icon{{ "dialogs/dialogs_mute", dialogsUnreadBgMutedActive }};
 }
 dialogsMuteIconSkip: 4px;
+
+dialogsStreakSize: 16px;
+dialogsStreakSkip: 5px;
+dialogsStreakTextSkip: 1px;
+dialogsStreakRiskSize: 9px;
+dialogsStreakFont: font(12px semibold);
+
+streakBoxIconSize: 36px;
+streakBoxRowHeight: 52px;
+streakBoxRowPadding: margins(22px, 8px, 22px, 8px);
+streakBoxNameFont: font(14px semibold);
+streakBoxStatusFont: font(12px);
+streakBoxRowSkip: 12px;
+streakBoxAboutPadding: margins(22px, 4px, 22px, 12px);

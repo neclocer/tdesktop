@@ -9475,4 +9475,24 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 "lng_story_music_add_to_saved" = "Add to Saved Messages";
 "lng_story_music_add_to_profile" = "Add to Profile";
 
+"lng_streak_menu" = "Огонёк";
+"lng_streak_title" = "Огонёк общения";
+"lng_streak_days#one" = "{count} дн.";
+"lng_streak_days#other" = "{count} дн.";
+"lng_streak_status" = "Серия: {days} · Рекорд: {record}";
+"lng_streak_about" = "Пишите друг другу каждый день, чтобы огонёк не погас. Чем длиннее серия, тем больше костюмов открывается.";
+"lng_streak_at_risk" = "Сегодня вы ещё не обменялись сообщениями — огонёк погаснет в полночь!";
+"lng_streak_unlock#one" = "Откроется на {count}-й день серии";
+"lng_streak_unlock#other" = "Откроется на {count}-й день серии";
+"lng_streak_selected" = "Надет";
+"lng_streak_available" = "Открыт";
+"lng_streak_costume_classic" = "Классика";
+"lng_streak_costume_cool" = "Крутой";
+"lng_streak_costume_party" = "Тусовщик";
+"lng_streak_costume_ice" = "Ледяной";
+"lng_streak_costume_royal" = "Королевский";
+"lng_streak_costume_magic" = "Магия";
+"lng_streak_costume_rainbow" = "Радуга";
+"lng_streak_costume_legend" = "Легенда";
+
 // Keys finished

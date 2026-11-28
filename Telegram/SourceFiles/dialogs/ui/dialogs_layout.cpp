@@ -20,6 +20,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "data/data_session.h"
 #include "data/data_thread.h"
 #include "data/data_user.h"
+#include "dialogs/ui/dialogs_streak.h"
 #include "dialogs/ui/dialogs_video_userpic.h"
 #include "dialogs/dialogs_list.h"
 #include "dialogs/dialogs_quick_action.h"
@@ -977,37 +978,53 @@ void PaintRow(
 					- muteIcon.width()
 					- st::dialogsMuteIconSkip);
 		}
+		const auto streak = (history && !context.search)
+			? StreakForRow(history->peer)
+			: Data::StreakInfo();
+		const auto streakWidth = StreakWidth(streak);
+		if (streakWidth) {
+			rectForName.setWidth(
+				rectForName.width() - streakWidth - st::dialogsStreakSkip);
+		}
 		auto badgeWidth = 0;
 		if ((history || sublist) && !context.search) {
 			const auto widthBefore = rectForName.width();
 			paintPeerBadge(rowName.maxWidth());
 			badgeWidth = widthBefore - rectForName.width();
 		}
-		p.setPen(context.active
+		const auto &nameFg = context.active
 			? st::dialogsNameFgActive
 			: context.selected
 			? st::dialogsNameFgOver
-			: st::dialogsNameFg);
+			: st::dialogsNameFg;
+		p.setPen(nameFg);
 		rowName.draw(p, {
 			.position = rectForName.topLeft(),
 			.availableWidth = rectForName.width(),
 			.elisionLines = 1,
 		});
+		const auto nameW = std::min(rowName.maxWidth(), rectForName.width());
+		auto afterName = rectForName.left() + nameW + badgeWidth;
 		if (drawMuteIcon) {
 			const auto &muteIcon = ThreeStateIcon(
 				st::dialogsMuteIcon,
 				context.active,
 				context.selected);
-			const auto nameW = std::min(
-				rowName.maxWidth(),
-				rectForName.width());
-			const auto muteLeft = rectForName.left()
-				+ nameW
-				+ badgeWidth
-				+ st::dialogsMuteIconSkip;
+			const auto muteLeft = afterName + st::dialogsMuteIconSkip;
 			const auto muteTop = rectForName.top()
 				+ (st::semiboldFont->height - muteIcon.height()) / 2;
 			muteIcon.paint(p, muteLeft, muteTop, context.width);
+			afterName = muteLeft + muteIcon.width();
+		}
+		if (streakWidth) {
+			PaintStreak(
+				p,
+				afterName + st::dialogsStreakSkip,
+				rectForName.top(),
+				st::semiboldFont->height,
+				streak,
+				nameFg);
+			p.setFont(st::semiboldFont);
 		}
 	} else if (hiddenSenderInfo) {
 		p.setPen(context.active

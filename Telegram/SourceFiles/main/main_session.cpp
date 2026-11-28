@@ -27,6 +27,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "data/components/recent_inline_bots.h"
 #include "data/components/recent_money_recipients.h"
 #include "data/components/recent_peers.h"
+#include "data/components/streaks.h"
 #include "data/components/recent_shared_media_gifts.h"
 #include "data/components/scheduled_messages.h"
 #include "data/components/sponsored_messages.h"
@@ -184,6 +185,7 @@ Session::Session(
 	}
 }))
 , _passkeys(std::make_unique<Data::Passkeys>(this))
+, _streaks(std::make_unique<Data::Streaks>(this))
 , _faqSuggestions(std::make_unique<Settings::FaqSuggestions>(this))
 , _recentSettingsSearches(std::make_unique<Settings::RecentSearches>(this))
 , _cachedReactionIconFactory(std::make_unique<ReactionIconFactory>())
